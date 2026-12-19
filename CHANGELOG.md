@@ -10,6 +10,8 @@ Note: In this file, do not use the hard wrap in the middle of a sentence for com
 
 ## [Unreleased]
 
+## [3.0.9] - 2026-12-19
+
 - Fix restore issue on Windows.
 
 ## [3.0.8] - 2026-08-02
@@ -136,7 +138,8 @@ Note: In this file, do not use the hard wrap in the middle of a sentence for com
 
 Initial release
 
-[Unreleased]: https://github.com/taiki-e/cache-cargo-install-action/compare/v3.0.8...HEAD
+[Unreleased]: https://github.com/taiki-e/cache-cargo-install-action/compare/v3.0.9...HEAD
+[3.0.9]: https://github.com/taiki-e/cache-cargo-install-action/compare/v3.0.8...v3.0.9
 [3.0.8]: https://github.com/taiki-e/cache-cargo-install-action/compare/v3.0.7...v3.0.8
 [3.0.7]: https://github.com/taiki-e/cache-cargo-install-action/compare/v3.0.6...v3.0.7
 [3.0.6]: https://github.com/taiki-e/cache-cargo-install-action/compare/v3.0.5...v3.0.6

@@ -86,6 +86,8 @@ runs:
       id: pre-windows
       run: |
         Set-StrictMode -Version Latest
+        # actions/cache stores archive paths relative to GITHUB_WORKSPACE when possible.
+        $env:CACHE_CARGO_INSTALL_LAYOUT = [IO.Path]::GetRelativePath($env:GITHUB_WORKSPACE, $env:RUNNER_TOOL_CACHE)
         $remove_env = @('ENV','BASH_ENV','CDPATH','SHELLOPTS','BASHOPTS','BASH_FUNC_*')
         foreach ($name in $remove_env) {
           if (Test-Path "Env:$name") { Remove-Item "Env:\$name" }

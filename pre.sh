@@ -384,6 +384,12 @@ else
   features="${features//,/-}" # Commas are not allowed in cache key names
   key="${tool}-${version}-${host_arch}-${host_os}${locked_key}-features-${features:-default}-no-default-features-${no_default_features}-all-features-${all_features}"
 fi
+if [[ "${host_os}" == "windows" ]]; then
+  # Distinguish archives that would restore to a different location after a workspace move.
+  # Hash the full key to stay within the actions/cache key length limit.
+  key_hash=$(printf '%s\0%s' "${CACHE_CARGO_INSTALL_LAYOUT:?}" "${key}" | sha256sum)
+  key="${tool}-windows-${key_hash%% *}"
+fi
 cat >>"${GITHUB_OUTPUT}" <<EOF
 tool=${tool}
 version=${version}

@@ -10,6 +10,8 @@ Note: In this file, do not use the hard wrap in the middle of a sentence for com
 
 ## [Unreleased]
 
+- Fix restore issue on Windows.
+
 ## [3.0.8] - 2026-08-02
 
 - Update `actions/cache` to 6.1.0.

@@ -212,7 +212,7 @@ jobs:
           tool: rust@stable
           fallback: none
         if: matrix.container != 'alpine:3.22' && matrix.container != 'alpine:3.23' && matrix.container != 'alpine:3.24'
-      - run: apt-get -qq -o Dpkg::Use-Pty=0 purge -y curl
+      - run: apt-get -qq -o Dpkg::Use-Pty=0 purge -y --auto-remove curl
         if: startsWith(matrix.container, 'ubuntu') || startsWith(matrix.container, 'debian')
       - uses: taiki-e/checkout-action@7d1e50e93dc4fb3bba58f85018fadf77898aee8b # v1.4.2
       - run: apk --no-cache del curl
